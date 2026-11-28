@@ -1,122 +1,123 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
+import "./App.css";
+import Encabezado from "./components/Encabezado.jsx";
+import FormularioMaterial from "./components/FormularioMaterial.jsx";
+import Filtros from "./components/Filtros.jsx";
+import ListaMateriales from "./components/ListaMateriales.jsx";
+import DetalleMaterial from "./components/DetalleMaterial.jsx";
+import Resumen from "./components/Resumen.jsx";
+import {
+  CLAVE_STORAGE, cargarMateriales, crearId, describirMaterial,
+  estaDisponible, normalizarTexto, obtenerMaterialesIniciales, validarMaterial,
+} from "./utils/materiales.js";
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Ej. 8: se lee localStorage ANTES de que el useEffect guarde
+  const [materiales, setMateriales] = useState(() => cargarMateriales());
+  const [busqueda, setBusqueda] = useState("");
+  const [categoria, setCategoria] = useState("Todas");
+  const [soloDisponibles, setSoloDisponibles] = useState(false);
+  const [idSeleccionado, setIdSeleccionado] = useState(null);
+  const [mensaje, setMensaje] = useState(null);
+
+  // Ej. 8: guardar cada vez que cambian los materiales
+  useEffect(() => {
+    localStorage.setItem(CLAVE_STORAGE, JSON.stringify(materiales));
+  }, [materiales]);
+
+  // Ej. 3: registrar
+  const agregarMaterial = (datos) => {
+    const error = validarMaterial(datos, materiales);
+    if (error !== "") {
+      setMensaje({ tipo: "error", texto: error });
+      return false;
+    }
+    const nuevoMaterial = {
+      id: crearId(),
+      nombre: datos.nombre.trim(),
+      descripcion: datos.descripcion.trim(),
+      categoria: datos.categoria,
+      ubicacion: datos.ubicacion.trim(),
+      reservado: false,
+    };
+    setMateriales([...materiales, nuevoMaterial]);
+    setMensaje({ tipo: "exito", texto: `Material registrado: ${describirMaterial(nuevoMaterial)}` });
+    return true;
+  };
+
+  // Ej. 6: reservar / liberar con map + spread
+  const cambiarReserva = (id) => {
+    setMateriales((anteriores) =>
+      anteriores.map((m) => (m.id === id ? { ...m, reservado: !m.reservado } : m))
+    );
+  };
+
+  // Ej. 4: filtros combinados
+  const textoBuscado = normalizarTexto(busqueda);
+  const materialesFiltrados = materiales.filter((m) => {
+    const coincideNombre = normalizarTexto(m.nombre).includes(textoBuscado);
+    const coincideCategoria = categoria === "Todas" || m.categoria === categoria;
+    const coincideDisponible = !soloDisponibles || estaDisponible(m);
+    return coincideNombre && coincideCategoria && coincideDisponible;
+  });
+
+  const limpiarFiltros = () => {
+    setBusqueda("");
+    setCategoria("Todas");
+    setSoloDisponibles(false);
+  };
+
+  // Ej. 5: find sobre el arreglo completo
+  const materialSeleccionado = materiales.find((m) => m.id === idSeleccionado);
+
+  // Ej. 7: valores derivados
+  const total = materiales.length;
+  const disponibles = materiales.filter(estaDisponible).length;
+  const reservados = total - disponibles;
+  const resultados = materialesFiltrados.length;
+
+  // Ej. 8: restablecer
+  const restablecerDatos = () => {
+    setMateriales(obtenerMaterialesIniciales());
+    limpiarFiltros();
+    setIdSeleccionado(null);
+    setMensaje(null);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+      <Encabezado onRestablecer={restablecerDatos} />
+      <Resumen total={total} disponibles={disponibles} reservados={reservados} resultados={resultados} />
+      <div className="contenido">
+        <div className="columna">
+          <FormularioMaterial onAgregar={agregarMaterial} mensaje={mensaje} />
+          <DetalleMaterial
+            idSeleccionado={idSeleccionado}
+            material={materialSeleccionado}
+            onCerrar={() => setIdSeleccionado(null)}
+            onCambiarReserva={cambiarReserva}
+          />
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+        <div className="columna">
+          <Filtros
+            busqueda={busqueda}
+            categoria={categoria}
+            soloDisponibles={soloDisponibles}
+            onCambiarBusqueda={setBusqueda}
+            onCambiarCategoria={setCategoria}
+            onCambiarSoloDisponibles={setSoloDisponibles}
+            onLimpiar={limpiarFiltros}
+          />
+          <ListaMateriales
+            materiales={materialesFiltrados}
+            idSeleccionado={idSeleccionado}
+            onVerDetalle={setIdSeleccionado}
+            onCambiarReserva={cambiarReserva}
+          />
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;

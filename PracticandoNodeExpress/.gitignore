@@ -1,0 +1,6 @@
+node_modules/
+# Bases generadas: se recrean con preparar.cjs, init.cjs y los scripts de cada ejercicio
+*.sqlite
+*.sqlite-journal
+# Copias temporales que crea evidencias/generar_evidencias.js
+evidencias/bases/

@@ -1,0 +1,16 @@
+CREATE TABLE registros(id INTEGER PRIMARY KEY, estacion TEXT NOT NULL, temperatura REAL NOT NULL, fecha TEXT NOT NULL);
+INSERT INTO registros VALUES(1,'Norte',12.0,'2026-10-01');
+INSERT INTO registros VALUES(2,'Centro',20.0,'2026-10-02');
+INSERT INTO registros VALUES(3,'Sur',28.0,'2026-10-03');
+INSERT INTO registros VALUES(4,'Norte',15.0,'2026-10-04');
+INSERT INTO registros VALUES(5,'Centro',22.0,'2026-10-05');
+INSERT INTO registros VALUES(6,'Sur',30.0,'2026-10-06');
+INSERT INTO registros VALUES(7,'Norte',18.0,'2026-10-07');
+INSERT INTO registros VALUES(8,'Centro',19.0,'2026-10-08');
+INSERT INTO registros VALUES(9,'Sur',25.0,'2026-10-09');
+INSERT INTO registros VALUES(10,'Norte',21.0,'2026-10-10');
+INSERT INTO registros VALUES(11,'Centro',24.0,'2026-10-11');
+INSERT INTO registros VALUES(12,'Sur',27.0,'2026-10-12');
+INSERT INTO registros VALUES(13,'Norte',10.0,'2026-10-13');
+INSERT INTO registros VALUES(14,'Centro',17.0,'2026-10-14');
+INSERT INTO registros VALUES(15,'Sur',32.0,'2026-10-15');

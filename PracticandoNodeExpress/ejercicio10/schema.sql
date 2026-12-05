@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS etiquetas (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ nombre TEXT NOT NULL UNIQUE
+);
+INSERT OR IGNORE INTO etiquetas(id,nombre) VALUES(1,'Azul'),(2,'Naranja');

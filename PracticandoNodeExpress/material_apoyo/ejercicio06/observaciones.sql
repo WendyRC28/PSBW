@@ -1,0 +1,13 @@
+CREATE TABLE observaciones(id INTEGER PRIMARY KEY, categoria TEXT NOT NULL, descripcion TEXT NOT NULL, fecha TEXT NOT NULL);
+INSERT INTO observaciones VALUES(1,'flora','Hojas pequeñas en la ladera','2026-10-01');
+INSERT INTO observaciones VALUES(2,'fauna','Ave junto al sendero','2026-10-02');
+INSERT INTO observaciones VALUES(3,'geologia','Roca porosa en el cauce','2026-10-03');
+INSERT INTO observaciones VALUES(4,'flora','Hojas anchas cerca del rio','2026-10-04');
+INSERT INTO observaciones VALUES(5,'fauna','Insecto sobre una rama','2026-10-05');
+INSERT INTO observaciones VALUES(6,'flora','Hojas secas bajo el arbol','2026-10-06');
+INSERT INTO observaciones VALUES(7,'geologia','Sedimento fino en la orilla','2026-10-07');
+INSERT INTO observaciones VALUES(8,'flora','Flor blanca junto al camino','2026-10-08');
+INSERT INTO observaciones VALUES(9,'fauna','Huella en suelo humedo','2026-10-09');
+INSERT INTO observaciones VALUES(10,'flora','Hojas nuevas en el brote','2026-10-10');
+INSERT INTO observaciones VALUES(11,'geologia','Fragmento de cuarzo','2026-10-11');
+INSERT INTO observaciones VALUES(12,'flora','Hojas agrupadas en el tallo','2026-10-12');

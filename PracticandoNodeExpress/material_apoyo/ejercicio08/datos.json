@@ -1,0 +1,36 @@
+{
+  "constelaciones": [
+    {
+      "id": 1,
+      "nombre": "Orion"
+    },
+    {
+      "id": 2,
+      "nombre": "Lira"
+    },
+    {
+      "id": 3,
+      "nombre": "Cisne"
+    }
+  ],
+  "estrellas": [
+    {
+      "id": 1,
+      "nombre": "Estrella A",
+      "brillo_registrado": 4.0,
+      "constelacion_id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Estrella B",
+      "brillo_registrado": 6.0,
+      "constelacion_id": 1
+    },
+    {
+      "id": 3,
+      "nombre": "Estrella C",
+      "brillo_registrado": 8.0,
+      "constelacion_id": 2
+    }
+  ]
+}
